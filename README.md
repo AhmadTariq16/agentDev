@@ -1,21 +1,41 @@
 # AI Agent Application
 
-A Python-based AI Agent application framework with modular architecture for building intelligent agents.
+A simple FastAPI-based AI Agent application using Google ADK.
 
 ## 📁 Project Structure
 
 ```
 agentDev/
-├── agents/          # Agent implementations
-├── config/          # Configuration files
-├── data/            # Data storage
-├── logs/            # Log files
-├── src/             # Main application source code
-├── tests/           # Test files
-├── tools/           # Tools and utilities for agents
-├── utils/           # Helper utilities
-├── requirements.txt # Python dependencies
-└── README.md        # This file
+├── src/
+│   └── app/
+│       ├── __init__.py
+│       ├── main.py              # FastAPI application entry point
+│       │
+│       ├── api/                 # API endpoints
+│       │   ├── router.py        # Main API router
+│       │   └── v1/
+│       │       ├── api.py       # v1 API router
+│       │       └── endpoints/
+│       │           └── health.py # Health check endpoint
+│       │
+│       ├── core/                # Core configuration
+│       │   ├── config.py        # App configuration
+│       │   └── logging.py        # Logging setup
+│       │
+│       ├── agents/              # Agent implementations
+│       │   ├── __init__.py
+│       │   └── base.py          # Base agent interface
+│       │
+│       └── utils/               # Utility functions
+│           └── __init__.py
+│
+├── tests/                       # Test files
+├── scripts/                     # Utility scripts
+├── requirements.txt             # Python dependencies
+├── pyproject.toml              # Project configuration
+├── Dockerfile                  # Docker configuration
+├── docker-compose.yml          # Docker Compose configuration
+└── README.md                   # This file
 ```
 
 ## 🚀 Getting Started
@@ -53,101 +73,90 @@ agentDev/
    ```
 
 4. **Set up environment variables**
-   - Create a `.env` file in the root directory
-   - Add your environment variables (see `.env.example` if available)
-   - Example:
-     ```env
-     API_KEY=your_api_key_here
-     DEBUG=True
-     LOG_LEVEL=INFO
-     ```
-
-## 📦 Dependencies
-
-Key dependencies include:
-- `python-dotenv` - Environment variable management
-- `httpx` - HTTP client library
-- `requests` - HTTP library
-- `PyYAML` - YAML file parsing
-- And more (see `requirements.txt` for complete list)
-
-## 🏗️ Architecture
-
-### Agents (`agents/`)
-Place your agent implementations here. Each agent should be a self-contained module.
-
-### Tools (`tools/`)
-Reusable tools and utilities that agents can use to perform specific tasks.
-
-### Configuration (`config/`)
-Configuration files for different environments and settings.
-
-### Source Code (`src/`)
-Main application entry points and core logic.
-
-### Utilities (`utils/`)
-Helper functions and utilities used across the application.
+   Create a `.env` file in the root directory:
+   ```env
+   APP_NAME=AI Agent API
+   APP_VERSION=0.1.0
+   DEBUG=False
+   LOG_LEVEL=INFO
+   ```
 
 ## 🔧 Usage
 
 ### Running the Application
 
+**Development mode:**
 ```bash
 python src/main.py
 ```
 
-### Development
+**Using uvicorn directly:**
+```bash
+uvicorn src.app.main:app --reload --host 0.0.0.0 --port 8000
+```
 
-1. Add your agent implementations in the `agents/` directory
-2. Create tools in the `tools/` directory
-3. Configure settings in the `config/` directory
-4. Write tests in the `tests/` directory
+**Using Docker:**
+```bash
+docker-compose up
+```
+
+The API will be available at `http://localhost:8000`
+
+- Swagger UI: `http://localhost:8000/docs`
+- Health check: `http://localhost:8000/api/v1/health`
+
+## 🤖 Using Google ADK
+
+This project uses Google ADK for agent functionality. To create an agent:
+
+```bash
+adk create my_agent
+```
+
+## 📦 Dependencies
+
+- `fastapi` - Modern web framework
+- `uvicorn` - ASGI server
+- `python-dotenv` - Environment variable management
+- `google-adk` - Google Agent Development Kit
+- `pydantic` - Data validation
+
+## 🏗️ Architecture
+
+This is a minimal structure designed to be extended:
+
+- **API Layer** (`src/app/api/`) - HTTP endpoints
+- **Core** (`src/app/core/`) - Configuration and logging
+- **Agents** (`src/app/agents/`) - Agent implementations (using Google ADK)
+- **Utils** (`src/app/utils/`) - Helper functions
 
 ## 📝 Environment Variables
 
-Create a `.env` file in the root directory with your configuration:
-
+Create a `.env` file:
 ```env
-# API Keys
-API_KEY=your_key_here
-
-# Application Settings
+APP_NAME=AI Agent API
+APP_VERSION=0.1.0
 DEBUG=False
 LOG_LEVEL=INFO
-
-# Agent Settings
-AGENT_NAME=MyAgent
 ```
 
 ## 🧪 Testing
-
-Run tests using your preferred test framework:
 
 ```bash
 pytest tests/
 ```
 
-## 📊 Logging
+## 🐳 Docker
 
-Logs are stored in the `logs/` directory. Configure logging levels in your environment variables or configuration files.
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+```bash
+docker-compose up
+```
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+MIT
 
 ## 🔗 Resources
 
-- [Python Documentation](https://docs.python.org/3/)
-- [python-dotenv Documentation](https://pypi.org/project/python-dotenv/)
-
-## 📧 Contact
-
-For questions or support, please open an issue in the repository.
+- [FastAPI Documentation](https://fastapi.tiangolo.com/)
+- [Google ADK Documentation](https://google.github.io/adk-docs/)
