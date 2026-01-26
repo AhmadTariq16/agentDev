@@ -20,7 +20,7 @@ agentDev/
 │       │
 │       ├── core/                # Core configuration
 │       │   ├── config.py        # App configuration
-│       │   └── logging.py        # Logging setup
+│       │   └── logging.py       # Logging setup
 │       │
 │       ├── agents/              # Agent implementations
 │       │   ├── __init__.py
@@ -28,6 +28,16 @@ agentDev/
 │       │
 │       └── utils/               # Utility functions
 │           └── __init__.py
+│
+├── frontend/                    # Frontend application
+│   ├── index.html              # Main HTML file
+│   ├── static/                 # Static assets
+│   │   ├── css/
+│   │   │   └── style.css       # Styles
+│   │   └── js/
+│   │       └── app.js          # JavaScript logic
+│   ├── package.json            # Frontend dependencies (optional)
+│   └── vite.config.js          # Vite config (optional)
 │
 ├── tests/                       # Test files
 ├── scripts/                     # Utility scripts
@@ -85,14 +95,18 @@ agentDev/
 
 ### Running the Application
 
-**Development mode:**
+**Development mode (recommended):**
 ```bash
-python src/main.py
+python run.py
 ```
 
-**Using uvicorn directly:**
+**Alternative methods:**
 ```bash
-uvicorn src.app.main:app --reload --host 0.0.0.0 --port 8000
+# From project root
+python src/main.py
+
+# Using uvicorn directly (from project root)
+uvicorn src.app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 **Using Docker:**
@@ -100,10 +114,32 @@ uvicorn src.app.main:app --reload --host 0.0.0.0 --port 8000
 docker-compose up
 ```
 
-The API will be available at `http://localhost:8000`
+The application will be available at `http://localhost:8000`
 
-- Swagger UI: `http://localhost:8000/docs`
-- Health check: `http://localhost:8000/api/v1/health`
+- **Frontend**: `http://localhost:8000/` - Main application UI
+- **API Docs**: `http://localhost:8000/docs` - Swagger UI
+- **Health Check**: `http://localhost:8000/api/v1/health` - API health endpoint
+
+## 🎨 Frontend Development
+
+The frontend is set up as simple static HTML/CSS/JS files served by FastAPI.
+
+### Option 1: Simple Static Files (Current)
+
+The frontend files in `frontend/` are automatically served by FastAPI. Just edit the files and refresh your browser.
+
+### Option 2: Using Vite (Optional)
+
+If you want to use a build tool or add a framework (React, Vue, etc.):
+
+```bash
+cd frontend
+npm install
+npm run dev  # Development server on port 3000
+npm run build  # Build for production
+```
+
+See `frontend/README.md` for more details.
 
 ## 🤖 Using Google ADK
 
@@ -125,10 +161,13 @@ adk create my_agent
 
 This is a minimal structure designed to be extended:
 
+- **Frontend** (`frontend/`) - User interface (HTML/CSS/JS, can be extended with React/Vue)
 - **API Layer** (`src/app/api/`) - HTTP endpoints
 - **Core** (`src/app/core/`) - Configuration and logging
 - **Agents** (`src/app/agents/`) - Agent implementations (using Google ADK)
 - **Utils** (`src/app/utils/`) - Helper functions
+
+The FastAPI backend serves both the API endpoints and the frontend static files.
 
 ## 📝 Environment Variables
 
